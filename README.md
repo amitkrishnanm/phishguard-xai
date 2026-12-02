@@ -33,10 +33,9 @@ Everything is written to `artifacts/` (`results_summary.md` = ready-made tables 
 streamlit run app.py
 ```
 
-## 5. Deploy (free) + custom domain
-1. Push to GitHub **including `artifacts/`** (not `data/`). Keep `model_bundle.joblib` < 100 MB (the pipeline warns; use `--deploy-model LightGBM` if needed).
-2. share.streamlit.io -> New app -> pick repo, main file `app.py`.
-3. App settings -> custom domain `project.bennysmechanic.online`, then add the `CNAME` record for `project` at your DNS provider.
+## 5. Live Deployment
+- **Live App:** https://phishguardx.streamlit.app/
+- **Deployment setup:** Pushed to GitHub (`amitkrishnanm/phishguard-xai`) including `artifacts/`, `.streamlit/config.toml`, and `packages.txt` (excluding `data/` and `.venv/`), and deployed via `share.streamlit.io` with main file `app.py`.
 
 ## Design decisions worth writing in your report
 - **Features** are URL-string only, with scheme and `www.` stripped (public datasets often have legit = https, phishing = http; the model should not learn that).
